@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Predictive Maintenance with AI</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<aside>
+  <h2>SMART<br><span>PREDICTIVE</span><br>MAINTENANCE</h2><small>WITH AI</small>
+  <nav>
+    <button class="nav active" data-page="dashboard">Dashboard</button>
+    <button class="nav" data-page="live">Live Monitoring</button>
+    <button class="nav" data-page="history">History</button>
+    <button class="nav" data-page="ai">AI Prediction</button>
+    <button class="nav" data-page="settings">Settings</button>
+    <button class="nav" data-page="about">About</button>
+  </nav>
+  <div id="demoButtons">
+    <button onclick="demo('NORMAL')">NORMAL DEMO</button>
+    <button onclick="demo('WARNING')">WARNING DEMO</button>
+    <button onclick="demo('FAULT')">FAULT DEMO</button>
+    <button onclick="demoModeOff()">REAL HARDWARE MODE</button>
+  </div>
+  <small>Real mode reads ESP32-C3 + MPU6050 data through Flask.</small>
+</aside>
+
+<main>
+<header><b id="pageTitle">DASHBOARD</b><span id="clock"></span><span id="connection">WAITING</span></header>
+
+<section id="dashboard" class="page activePage">
+  <section class="cards">
+    <article><label>MACHINE STATUS</label><b id="condition">WAITING</b><small>AI condition</small></article>
+    <article><label>AI PREDICTION</label><b id="prediction">WAITING</b><small id="confidence">Confidence --</small></article>
+    <article><label>VIBRATION RMS</label><b id="rms">--</b><small>m/s²</small></article>
+    <article><label>ALERT STATUS</label><b id="alert">CLEAR</b><small id="reason">No alert</small></article>
+  </section>
+  <section class="grid">
+    <article class="panel wide"><h3>REAL-TIME VIBRATION <small>last 60 samples</small></h3><canvas id="live"></canvas></article>
+    <article class="panel"><h3>CURRENT ACCELERATION</h3><div class="metric">X <b id="ax">--</b></div><div class="metric">Y <b id="ay">--</b></div><div class="metric">Z <b id="az">--</b></div></article>
+    <article class="panel wide"><h3>HISTORICAL RMS <small>SQLite</small></h3><canvas id="hist"></canvas></article>
+    <article class="panel"><h3>AI / SYSTEM</h3><p>Device: <b>ESP32-C3 SuperMini</b></p><p>Sensor: <b>MPU6050</b></p><p>Baseline: <b id="baseline">NOT LEARNED</b></p><p>Samples: <b id="samples">0</b></p><button onclick="calibrate()">CALIBRATE NORMAL BASELINE</button><button onclick="resetData()">RESET DATA</button></article>
+    <article class="panel wide"><h3>MAINTENANCE ALERT</h3><p id="alertText">Start the motor and collect readings.</p></article>
+  </section>
+</section>
+
+<section id="live" class="page"><article class="panel"><h2>Live Monitoring</h2><p>Live values from the ESP32-C3 and MPU6050.</p><div class="bigMetric">X <b id="liveAx">--</b></div><div class="bigMetric">Y <b id="liveAy">--</b></div><div class="bigMetric">Z <b id="liveAz">--</b></div><div class="bigMetric">RMS <b id="liveRms">--</b></div></article></section>
+<section id="history" class="page"><article class="panel"><h2>History</h2><p>The chart on Dashboard uses readings stored in SQLite. Use this page to confirm the backend is receiving real samples.</p><p><b>Current stored samples:</b> <span id="historyCount">0</span></p></article></section>
+<section id="ai" class="page"><article class="panel"><h2>AI Prediction</h2><h1 id="aiCondition">WAITING</h1><p id="aiConfidence">Confidence --</p><p id="aiReason">Waiting for sensor data.</p><button onclick="calibrate()">LEARN NORMAL BASELINE</button></article></section>
+<section id="settings" class="page"><article class="panel"><h2>Settings</h2><p>Backend: <b>/api</b></p><p>Hardware: <b>ESP32-C3 SuperMini + MPU6050</b></p><button onclick="resetData()">RESET DATABASE + AI BASELINE</button></article></section>
+<section id="about" class="page"><article class="panel"><h2>About</h2><p>Smart Predictive Maintenance with AI is a college prototype for vibration monitoring and predictive maintenance.</p><p>Data path: Motor → MPU6050 → ESP32-C3 → Wi-Fi → Flask → SQLite/AI → Dashboard.</p></article></section>
+</main>
+<script src="/app.js"></script>
+</body></html>
